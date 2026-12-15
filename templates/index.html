@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cognifyz | Smart Web Data Extractor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+  </head>
+
+  <body>
+    <header>
+      <div class="container">
+        <h1>Cognifyz</h1>
+        <p>Smart Web Data Extractor</p>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="hero">
+        <h2>Extract Website Data Easily</h2>
+        <p>Enter a website URL, select what you want to extract, and let Cognifyz do the work.</p>
+      </section>
+
+      <section class="extractor-card">
+        <h2>Web Data Extractor</h2>
+
+        <form action="{{ url_for('extract') }}" method="POST">
+          <!-- Website URL -->
+          <div class="form-group">
+            <label for="url">Website URL</label>
+            <input type="text" id="url" name="url" placeholder="https://example.com" required />
+          </div>
+
+          <!-- Extraction Type -->
+          <div class="form-group">
+            <label for="extractor">Select Extraction Type</label>
+            <select id="extractor" name="extractor" required>
+              <option value="">Choose an option</option>
+              <option value="title">Website Information</option>
+              <option value="headings">Headings</option>
+              <option value="links">Links</option>
+              <option value="images">Images</option>
+              <option value="tables">Tables</option>
+              <option value="custom">Custom CSS Selector</option>
+            </select>
+          </div>
+
+          <!-- Custom CSS Selector -->
+          <div class="form-group" id="selector-group" hidden>
+            <label for="selector">CSS Selector</label>
+            <input type="text" id="selector" name="selector" placeholder="Example: h1, .product, #content" />
+            <small>Enter a CSS selector to extract specific HTML elements.</small>
+          </div>
+
+          <!-- Submit Button -->
+          <button type="submit" class="extract-btn">Extract Data</button>
+        </form>
+      </section>
+    </main>
+
+    <footer>
+      <p>© 2026 Cognifyz | Smart Web Data Extractor</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+  </body>
+</html>

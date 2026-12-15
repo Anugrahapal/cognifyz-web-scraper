@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cognifyz | Extraction Results</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"/>
+  </head>
+
+  <body>
+    <header>
+      <div class="container">
+        <h1>Cognifyz</h1>
+        <p>Smart Web Data Extractor</p>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="results-section">
+        <h2>Extraction Results</h2>
+        {% if error %}
+
+        <!-- Error Message -->
+        <div class="error-box">
+          <h3>Extraction Failed</h3>
+          <p>{{ error }}</p>
+        </div>
+
+        {% else %}
+
+        <!-- Extraction Information -->
+        <div class="result-info">
+          <p><strong>Website:</strong> {{ url }}</p>
+          <p><strong>Extraction Type:</strong> {{ extraction_type }}</p>
+          <p><strong>Total Records:</strong> {{ data|length }}</p>
+        </div>
+
+        {% if data %}
+
+        <!-- Search Extracted Data -->
+        <div class="search-box">
+          <input type="search" id="resultSearch" placeholder="Search extracted data..." autocomplete="off"/>
+          <p id="search-count">Showing {{ data|length }} results</p>
+        </div>
+
+        <!-- Download Buttons -->
+        <div class="export-actions">
+          <button type="button" id="exportCSV" class="export-btn">
+            ↓ Download CSV
+          </button>
+          <button type="button" id="exportJSON" class="export-btn">
+            ↓ Download JSON
+          </button>
+        </div>
+
+        <!-- Extracted Results -->
+        <div id="results-container">
+          {% for item in data %}
+          <div class="result-card searchable-item">
+            {% if item is mapping %} {% for key, value in item.items() %} {% if key == "Rows" %}
+            <h3>Table Data</h3>
+            <div class="table-wrapper">
+              <table>
+                <tbody>
+                  {% for row in value %}
+                  <tr>
+                    {% for column in row %}
+                    <td>{{ column }}</td>
+                    {% endfor %}
+                  </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+
+            {% else %}
+
+            <p>
+              <strong>{{ key }}:</strong>
+              {% if value is string and value.startswith('http') %}
+              <a href="{{ value }}" target="_blank" rel="noopener noreferrer">
+                {{ value }}
+              </a>
+              {% else %} {{ value }} {% endif %}
+            </p>
+            {% endif %} {% endfor %} {% endif %}
+          </div>
+          {% endfor %}
+        </div>
+
+        <!-- No Search Results or No data found -->
+        <div class="empty-box" id="no-search-results" hidden>
+          <h3>No Matching Results</h3>
+          <p>Try searching with another keyword.</p>
+        </div>
+        {% else %}
+        <div class="empty-box">
+          <i class="bi bi-search"></i>
+          <h3>No Data Found</h3>
+          <p>The website did not contain matching data. Try another extraction option or CSS selector.</p>
+        </div>
+
+        {% endif %} {% endif %}
+
+        <!-- Back to Home -->
+        <a href="{{ url_for('home') }}" class="back-btn"> ← Back to Home </a>
+      </section>
+    </main>
+
+    <footer>
+      <p>© 2026 Cognifyz | Smart Web Data Extractor</p>
+    </footer>
+
+    <!-- Export Data for JavaScript -->
+    {% if data %}
+    <script>
+      window.cognifyz_EXPORT_DATA = {{ data | tojson }};
+    </script>
+    {% endif %}
+
+    <!-- JavaScript -->
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+  </body>
+</html>
+
